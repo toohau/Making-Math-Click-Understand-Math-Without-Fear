@@ -1,0 +1,6 @@
+{
+  "name": "Synapse Lab — Cognitive Learning Portfolio",
+  "description": "An interactive brutalist portfolio exploring human memory architecture, the 85% learning rule, interleaving, and instructional design systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

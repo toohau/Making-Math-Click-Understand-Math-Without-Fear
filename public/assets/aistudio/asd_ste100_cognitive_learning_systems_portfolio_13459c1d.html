@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPEC-DOC 100 // Cognitive Architecture & Learning Systems</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter & JetBrains Mono Fonts for Technical Precision -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        ste: {
+                            bg: '#F8FAFC',
+                            surface: '#FFFFFF',
+                            border: '#CBD5E1',
+                            ink: '#0F172A',
+                            muted: '#475569',
+                            blue: '#0284C7',      // Declarative System / Direct Instruction
+                            orange: '#EA580C',    // Procedural System / Active Learning
+                            emerald: '#059669',   // Optimal Zone (85% Rule)
+                            amber: '#D97706',     // Caution / Cognitive Offloading
+                            crimson: '#DC2626'    // Warning / Cognitive Overload
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Technical Grid Background */
+        .tech-grid {
+            background-size: 24px 24px;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+        }
+        .dark .tech-grid {
+            background-image: 
+                linear-gradient(to right, rgba(51, 65, 85, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(51, 65, 85, 0.25) 1px, transparent 1px);
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 4px;
+            background: #0284C7;
+            cursor: pointer;
+            margin-top: -8px;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #94A3B8;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-ste-bg text-ste-ink dark:bg-slate-950 dark:text-slate-100 font-sans antialiased tech-grid transition-colors duration-200 selection:bg-sky-500 selection:text-white">
+
+    <!-- TOP SPECIFICATION HEADER (ASD-STE100 Metadata Bar) -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-ste-border dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-4">
+                <!-- Document Control Number & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-ste-ink dark:bg-sky-500 text-white dark:text-slate-950 font-mono text-xs font-bold px-2.5 py-1 rounded">
+                        STE-100 // REV 4.0
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-base font-bold tracking-tight uppercase">Cognitive Architecture & Learning Systems</h1>
+                        <p class="text-xs font-mono text-ste-muted dark:text-slate-400">TECHNICAL SPECIFICATION PORTFOLIO</p>
+                    </div>
+                </div>
+
+                <!-- Navigation & Controls -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <nav class="hidden md:flex space-x-1 font-mono text-xs">
+                        <a href="#sec-01" class="px-2.5 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition">01.DUAL-SYSTEMS</a>
+                        <a href="#sec-02" class="px-2.5 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition">02.85%-RULE</a>
+                        <a href="#sec-03" class="px-2.5 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition">03.INTERLEAVING</a>
+                        <a href="#sec-04" class="px-2.5 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition">04.MODULES</a>
+                    </nav>
+
+                    <!-- STE Validator Toggle -->
+                    <button id="ste-audit-btn" onclick="toggleSteAudit()" class="flex items-center space-x-1.5 font-mono text-xs px-3 py-1.5 rounded border border-ste-border dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-sky-500 transition">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>STE COMPLIANCE: ACTIVE</span>
+                    </button>
+
+                    <!-- Theme Switcher -->
+                    <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="p-2 rounded border border-ste-border dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <svg id="theme-icon-dark" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg id="theme-icon-light" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- STE COMPLIANCE DRAWER (Hidden by default, toggles on button click) -->
+    <div id="ste-drawer" class="hidden bg-slate-900 text-slate-100 border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="font-mono text-xs text-emerald-400 uppercase font-bold">ASD-STE100 Specification Verification</span>
+                    <p class="text-sm text-slate-300 mt-1">All portfolio text obeys Simplified Technical English rules: active voice, one instruction per sentence, approved technical verbs, and zero ambiguous jargon.</p>
+                </div>
+                <div class="grid grid-cols-3 gap-3 font-mono text-xs w-full sm:w-auto">
+                    <div class="bg-slate-800 p-2.5 rounded border border-slate-700">
+                        <div class="text-slate-400">MAX SENTENCE</div>
+                        <div class="text-emerald-400 font-bold text-sm">≤ 20 WORDS</div>
+                    </div>
+                    <div class="bg-slate-800 p-2.5 rounded border border-slate-700">
+                        <div class="text-slate-400">VOICE MODE</div>
+                        <div class="text-emerald-400 font-bold text-sm">100% ACTIVE</div>
+                    </div>
+                    <div class="bg-slate-800 p-2.5 rounded border border-slate-700">
+                        <div class="text-slate-400">SOURCE DATA</div>
+                        <div class="text-sky-400 font-bold text-sm">MODULES 1–4</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- HERO SECTION: SYSTEM OVERVIEW & METADATA -->
+        <section class="bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-6 sm:p-8 shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="inline-flex items-center space-x-2 font-mono text-xs bg-sky-50 dark:bg-sky-950/60 text-ste-blue dark:text-sky-400 border border-sky-200 dark:border-sky-800 px-3 py-1 rounded">
+                        <span>DOC-ID: NEURO-MATH-2026</span>
+                        <span>•</span>
+                        <span>STATUS: VERIFIED</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-ste-ink dark:text-white leading-tight">
+                        Human Memory Architecture &amp; Instructional Design Systems
+                    </h2>
+                    <p class="text-base sm:text-lg text-ste-muted dark:text-slate-300 leading-relaxed">
+                        This portfolio documents evidence-based learning architecture from <em>Making Math Click (Modules 1–4)</em> and <em>The Memory Paradox</em>. Use the interactive modules below to test how human brains build neural schemata and avoid cognitive overload.
+                    </p>
+                    
+                    <!-- STE Caution Notice Box (Standard Aerospace/Technical Manual Format) -->
+                    <div class="border-l-4 border-ste-amber bg-amber-50 dark:bg-amber-950/30 p-4 rounded-r">
+                        <div class="flex items-center space-x-2 font-mono text-xs font-bold text-ste-amber uppercase mb-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            <span>CAUTION // COGNITIVE OFFLOADING HAZARD</span>
+                        </div>
+                        <p class="text-sm text-slate-800 dark:text-slate-200">
+                            Do not replace internal memory retrieval with external lookup tools during initial learning. Excessive offloading stops neural manifold formation and causes shallow competence.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Designer & Researcher Specs -->
+                <div class="lg:col-span-4 bg-slate-50 dark:bg-slate-800/60 border border-ste-border dark:border-slate-700 rounded-lg p-5 font-mono text-xs space-y-3">
+                    <div class="border-b border-ste-border dark:border-slate-700 pb-2 font-bold text-ste-ink dark:text-white flex justify-between">
+                        <span>SYSTEM PARAMETERS</span>
+                        <span class="text-sky-600 dark:text-sky-400">[SPEC-A1]</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-200 dark:border-slate-700/50">
+                        <span class="text-ste-muted dark:text-slate-400">WORKING MEMORY LIMIT:</span>
+                        <span class="font-bold">4 CHUNKS ("QUADRUPUS")</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-200 dark:border-slate-700/50">
+                        <span class="text-ste-muted dark:text-slate-400">OPTIMAL ACCURACY:</span>
+                        <span class="font-bold text-emerald-600 dark:text-emerald-400">85.0% TARGET ZONE</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-200 dark:border-slate-700/50">
+                        <span class="text-ste-muted dark:text-slate-400">PRIMARY PATHWAYS:</span>
+                        <span class="font-bold">HIPPOCAMPUS + BASAL GANGLIA</span>
+                    </div>
+                    <div class="flex justify-between py-1">
+                        <span class="text-ste-muted dark:text-slate-400">PEDAGOGICAL RHYTHM:</span>
+                        <span class="font-bold">DIRECT + ACTIVE CYCLES</span>
+                    </div>
+                    <div class="pt-2">
+                        <a href="#sec-01" class="block w-full text-center bg-ste-ink dark:bg-sky-500 text-white dark:text-slate-950 font-bold py-2.5 px-4 rounded hover:opacity-90 transition">
+                            INITIALIZE INTERACTIVE LAB →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 01: DUAL MEMORY SYSTEMS & WORKING MEMORY SIMULATOR -->
+        <section id="sec-01" class="space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-ste-ink dark:border-slate-700 pb-2">
+                <div class="flex items-center space-x-3">
+                    <span class="font-mono text-sm font-bold bg-ste-ink dark:bg-slate-700 text-white px-2 py-0.5 rounded">01</span>
+                    <h3 class="text-xl font-bold uppercase tracking-tight">Dual-System Neural Architecture</h3>
+                </div>
+                <span class="font-mono text-xs text-ste-muted dark:text-slate-400">REF: MODULE 1 // VIDEOS 1-2 TO 1-7</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Technical Specification Cards -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs font-bold text-ste-blue uppercase">SYSTEM A // DECLARATIVE</span>
+                            <span class="font-mono text-xs px-2 py-0.5 bg-sky-100 dark:bg-sky-950 text-ste-blue rounded">HIPPOCAMPUS</span>
+                        </div>
+                        <p class="text-sm text-ste-muted dark:text-slate-300 mb-3">
+                            The declarative system processes new concepts consciously. It uses working memory, which holds a maximum of four items at one time.
+                        </p>
+                        <ul class="text-xs font-mono space-y-1.5 text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 p-3 rounded border border-slate-200 dark:border-slate-700">
+                            <li>• FUNCTION: Conscious reasoning and novel problem analysis.</li>
+                            <li>• LIMITATION: High energy cost; overloads easily.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs font-bold text-ste-orange uppercase">SYSTEM B // PROCEDURAL</span>
+                            <span class="font-mono text-xs px-2 py-0.5 bg-orange-100 dark:bg-orange-950 text-ste-orange rounded">BASAL GANGLIA</span>
+                        </div>
+                        <p class="text-sm text-ste-muted dark:text-slate-300 mb-3">
+                            The procedural system stores automatic skills and pattern recognition. Repeated practice transfers knowledge from System A to System B.
+                        </p>
+                        <ul class="text-xs font-mono space-y-1.5 text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 p-3 rounded border border-slate-200 dark:border-slate-700">
+                            <li>• FUNCTION: Automatic recall and intuitive pattern detection.</li>
+                            <li>• BENEFIT: Frees working memory for complex tasks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Working Memory "Quadrupus" Simulator -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="font-bold text-base">Interactive Simulation: Working Memory Load</h4>
+                                <p class="text-xs text-ste-muted dark:text-slate-400">Select task complexity and automation level to observe cognitive load.</p>
+                            </div>
+                            <span id="wm-status-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                                STATUS: OPTIMAL FLOW
+                            </span>
+                        </div>
+
+                        <!-- Interactive Controls -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-slate-50 dark:bg-slate-800/60 p-4 rounded border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <label class="block font-mono text-xs font-bold mb-2">1. PROBLEM VARIABLES (ITEMS)</label>
+                                <div class="flex space-x-2">
+                                    <button onclick="setWmVariables(3)" id="btn-var-3" class="wm-var-btn flex-1 py-1.5 font-mono text-xs font-bold rounded border border-sky-600 bg-sky-600 text-white">3 ITEMS</button>
+                                    <button onclick="setWmVariables(5)" id="btn-var-5" class="wm-var-btn flex-1 py-1.5 font-mono text-xs font-bold rounded border border-slate-300 dark:border-slate-600">5 ITEMS</button>
+                                    <button onclick="setWmVariables(7)" id="btn-var-7" class="wm-var-btn flex-1 py-1.5 font-mono text-xs font-bold rounded border border-slate-300 dark:border-slate-600">7 ITEMS</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-mono text-xs font-bold mb-2">2. BASAL GANGLIA AUTOMATION</label>
+                                <button onclick="toggleAutomation()" id="btn-auto-toggle" class="w-full py-1.5 px-3 font-mono text-xs font-bold rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 hover:border-orange-500 transition">
+                                    MODE: NOVICE (MANUAL CALCULATION)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Visual 4-Slot Working Memory Visualizer -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-mono text-xs">
+                                <span>WORKING MEMORY SLOTS (MAX CAPACITY = 4)</span>
+                                <span id="wm-slot-counter" class="font-bold">3 / 4 SLOTS OCCUPIED</span>
+                            </div>
+                            <div id="wm-slots-container" class="grid grid-cols-4 gap-3">
+                                <!-- Slots populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic STE Diagnostic Output -->
+                    <div id="wm-diagnostic" class="mt-6 p-3.5 rounded bg-slate-100 dark:bg-slate-800 border-l-4 border-emerald-500 font-mono text-xs text-slate-800 dark:text-slate-200">
+                        DIAGNOSTIC: Working memory holds 3 items within the 4-slot limit. Hippocampus and basal ganglia cooperate efficiently.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02: THE 85% RULE & SCAFFOLDING CALIBRATOR -->
+        <section id="sec-02" class="space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-ste-ink dark:border-slate-700 pb-2">
+                <div class="flex items-center space-x-3">
+                    <span class="font-mono text-sm font-bold bg-ste-ink dark:bg-slate-700 text-white px-2 py-0.5 rounded">02</span>
+                    <h3 class="text-xl font-bold uppercase tracking-tight">The 85% Rule &amp; Scaffolding Calibration</h3>
+                </div>
+                <span class="font-mono text-xs text-ste-muted dark:text-slate-400">REF: MODULE 2 // WILSON ET AL. (2019)</span>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="inline-block font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded border border-emerald-200 dark:border-emerald-800">
+                            OPTIMAL LEARNING ZONE // GOLDILOCKS PRINCIPLE
+                        </div>
+                        <h4 class="text-lg font-bold">Calibrate Task Difficulty for Neural Manifold Growth</h4>
+                        <p class="text-sm text-ste-muted dark:text-slate-300">
+                            Brains form new neural connections fastest when learners achieve approximately 85% accuracy. Adjust the difficulty slider to inspect neural learning rates and failure modes.
+                        </p>
+
+                        <!-- Interactive Difficulty Slider -->
+                        <div class="pt-2 space-y-2">
+                            <div class="flex justify-between font-mono text-xs font-bold">
+                                <span>TASK DIFFICULTY LEVEL</span>
+                                <span id="diff-readout" class="text-emerald-600 dark:text-emerald-400">85% ACCURACY (OPTIMAL)</span>
+                            </div>
+                            <input type="range" id="accuracy-slider" min="40" max="100" value="85" oninput="updateAccuracyModel(this.value)" class="w-full">
+                            <div class="flex justify-between font-mono text-[10px] text-ste-muted">
+                                <span>40% (TOO HARD / OVERLOAD)</span>
+                                <span>85% (SWEET SPOT)</span>
+                                <span>100% (TOO EASY / AUTOPILOT)</span>
+                            </div>
+                        </div>
+
+                        <!-- Direct Instruction Progression ("I Do, We Do, You Do") -->
+                        <div class="pt-3">
+                            <div class="font-mono text-xs font-bold mb-2 uppercase text-ste-muted">DIRECT INSTRUCTION SEQUENCE (MODULE 2-2):</div>
+                            <div class="grid grid-cols-3 gap-2 font-mono text-xs text-center">
+                                <div class="p-2.5 rounded bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-bold">
+                                    1. I DO<br><span class="text-[10px] font-normal">Teacher models step</span>
+                                </div>
+                                <div class="p-2.5 rounded bg-orange-100 dark:bg-orange-950/60 border border-orange-300 dark:border-orange-800 text-orange-900 dark:text-orange-200 font-bold">
+                                    2. WE DO<br><span class="text-[10px] font-normal">Guided joint practice</span>
+                                </div>
+                                <div class="p-2.5 rounded bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-800 text-sky-900 dark:text-sky-200 font-bold">
+                                    3. YOU DO<br><span class="text-[10px] font-normal">Independent retrieval</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: SVG Telemetry Gauge & Neural Response -->
+                    <div class="lg:col-span-6 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg p-5">
+                        <div class="flex justify-between items-center font-mono text-xs mb-3">
+                            <span class="font-bold">NEURAL PLASTICITY TELEMETRY</span>
+                            <span id="plasticity-rate" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">GAIN: 98% MAX</span>
+                        </div>
+                        
+                        <!-- Dynamic SVG Bell Curve / Response Graph -->
+                        <svg viewBox="0 0 400 160" class="w-full h-40 bg-white dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-700 mb-3">
+                            <!-- Grid lines -->
+                            <line x1="40" y1="130" x2="380" y2="130" stroke="#94A3B8" stroke-width="1"/>
+                            <line x1="40" y1="20" x2="40" y2="130" stroke="#94A3B8" stroke-width="1"/>
+                            <!-- Optimal Zone Highlight (around 85%) -->
+                            <rect x="265" y="20" width="45" height="110" fill="rgba(5, 150, 105, 0.15)"/>
+                            <text x="287" y="15" font-family="monospace" font-size="9" fill="#059669" text-anchor="middle">85% ZONE</text>
+                            <!-- Learning Efficiency Curve -->
+                            <path d="M 40 125 Q 150 120, 220 75 T 288 28 T 355 95 L 380 115" fill="none" stroke="#0284C7" stroke-width="3"/>
+                            <!-- Interactive Marker -->
+                            <circle id="curve-marker" cx="288" cy="28" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+                            <!-- Axis Labels -->
+                            <text x="45" y="145" font-family="monospace" font-size="9" fill="#64748B">40% ACC</text>
+                            <text x="288" y="145" font-family="monospace" font-size="9" fill="#059669" text-anchor="middle">85% ACC</text>
+                            <text x="375" y="145" font-family="monospace" font-size="9" fill="#64748B" text-anchor="end">100% ACC</text>
+                        </svg>
+
+                        <p id="accuracy-feedback" class="text-xs font-mono text-slate-700 dark:text-slate-300 leading-relaxed">
+                            RESULT: Error rate (15%) triggers productive prediction errors without overwhelming working memory.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03: INTERLEAVING VS. BLOCKING PRACTICE LAB -->
+        <section id="sec-03" class="space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-ste-ink dark:border-slate-700 pb-2">
+                <div class="flex items-center space-x-3">
+                    <span class="font-mono text-sm font-bold bg-ste-ink dark:bg-slate-700 text-white px-2 py-0.5 rounded">03</span>
+                    <h3 class="text-xl font-bold uppercase tracking-tight">Interleaving vs. Blocking Practice</h3>
+                </div>
+                <span class="font-mono text-xs text-ste-muted dark:text-slate-400">REF: MODULE 4 // VIDEO 4-4</span>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h4 class="font-bold text-base">Pattern Discrimination Trainer</h4>
+                        <p class="text-sm text-ste-muted dark:text-slate-300">
+                            Switch between Blocked and Interleaved schedules to see how the brain selects mathematical tools.
+                        </p>
+                    </div>
+                    <div class="inline-flex rounded-md shadow-sm font-mono text-xs" role="group">
+                        <button type="button" onclick="setPracticeMode('blocking')" id="btn-mode-blocking" class="px-4 py-2 font-bold border border-ste-border dark:border-slate-700 rounded-l-lg bg-slate-100 dark:bg-slate-800 text-ste-ink dark:text-white">
+                            BLOCKED (AAA-BBB-CCC)
+                        </button>
+                        <button type="button" onclick="setPracticeMode('interleaving')" id="btn-mode-interleaving" class="px-4 py-2 font-bold border border-sky-600 rounded-r-lg bg-sky-600 text-white">
+                            INTERLEAVED (ABC-BCA-CAB)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visual Sequence Display -->
+                <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 mb-6">
+                    <div class="font-mono text-xs text-ste-muted mb-3 flex justify-between">
+                        <span id="sequence-title">ACTIVE SCHEDULE: INTERLEAVED PROBLEM SEQUENCE</span>
+                        <span>LEGEND: ○ PERIMETER (2πr) | ● AREA (πr²) | ⊕ VOLUME (4/3πr³)</span>
+                    </div>
+                    <div id="sequence-visual" class="grid grid-cols-6 sm:grid-cols-12 gap-2">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Comparison Matrix -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div id="card-blocking" class="p-4 rounded border border-slate-200 dark:border-slate-700 opacity-60 transition-opacity">
+                        <div class="font-mono font-bold text-ste-amber uppercase mb-1">BLOCKING OUTCOME // AUTOPILOT RISK</div>
+                        <p class="text-ste-muted dark:text-slate-300">
+                            Learners repeat one formula ten times. The brain enters autopilot mode and skips strategy selection. Performance drops during mixed exams.
+                        </p>
+                    </div>
+                    <div id="card-interleaving" class="p-4 rounded border-2 border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 transition-opacity">
+                        <div class="font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase mb-1">INTERLEAVING OUTCOME // SCHEMA DISCRIMINATION</div>
+                        <p class="text-ste-muted dark:text-slate-300">
+                            Learners select a different strategy for each item. This engages both declarative comparison and procedural fluency, building durable neural manifolds.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 04: CURRICULUM ARCHITECTURE MATRIX (MODULES 1–4) -->
+        <section id="sec-04" class="space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-ste-ink dark:border-slate-700 pb-2">
+                <div class="flex items-center space-x-3">
+                    <span class="font-mono text-sm font-bold bg-ste-ink dark:bg-slate-700 text-white px-2 py-0.5 rounded">04</span>
+                    <h3 class="text-xl font-bold uppercase tracking-tight">Curriculum Specification Matrix (Modules 1–4)</h3>
+                </div>
+                <span class="font-mono text-xs text-ste-muted dark:text-slate-400">FILTERABLE TECHNICAL ARCHIVE</span>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+                <button onclick="filterModules('all')" class="mod-filter-btn px-3 py-1.5 rounded bg-ste-ink text-white dark:bg-sky-500 dark:text-slate-950 font-bold">ALL MODULES (04)</button>
+                <button onclick="filterModules('neuro')" class="mod-filter-btn px-3 py-1.5 rounded bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-700 hover:border-sky-500">NEURAL MECHANISMS</button>
+                <button onclick="filterModules('pedagogy')" class="mod-filter-btn px-3 py-1.5 rounded bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-700 hover:border-sky-500">INSTRUCTIONAL DESIGN</button>
+                <button onclick="filterModules('neurodiversity')" class="mod-filter-btn px-3 py-1.5 rounded bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-700 hover:border-sky-500">NEURODIVERSITY</button>
+            </div>
+
+            <!-- Module Cards Grid -->
+            <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Module 1 -->
+                <article data-category="neuro" class="module-card bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center font-mono text-xs mb-3">
+                            <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-ste-blue font-bold">MODULE 01</span>
+                            <span class="text-ste-muted">SCORE: 85% VERIFIED</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">Dual Learning Systems &amp; Working Memory</h4>
+                        <p class="text-sm text-ste-muted dark:text-slate-300 mb-4">
+                            Explains how focused and diffuse modes alternate like breathing. Demonstrates how deliberate practice builds automatic basal ganglia pathways.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-200 dark:border-slate-800 pt-3 font-mono text-xs space-y-1 text-slate-600 dark:text-slate-400">
+                        <div>• KEY METAPHOR: Driving a car (conscious to automatic).</div>
+                        <div>• CORE RULE: Break complex procedures into small chunks.</div>
+                    </div>
+                </article>
+
+                <!-- Module 2 -->
+                <article data-category="pedagogy" class="module-card bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center font-mono text-xs mb-3">
+                            <span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-950 text-ste-orange font-bold">MODULE 02</span>
+                            <span class="text-ste-muted">SCORE: 100% VERIFIED</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">Direct Instruction &amp; Expertise Reversal</h4>
+                        <p class="text-sm text-ste-muted dark:text-slate-300 mb-4">
+                            Details systematic scaffolding using "I Do, We Do, You Do" sequences. Removes scaffolding once learners master concepts to prevent slowdown.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-200 dark:border-slate-800 pt-3 font-mono text-xs space-y-1 text-slate-600 dark:text-slate-400">
+                        <div>• CASE STUDY: Flash Anzan progressive abacus training.</div>
+                        <div>• CORE RULE: Strip extraneous visual details (Kaminski).</div>
+                    </div>
+                </article>
+
+                <!-- Module 3 -->
+                <article data-category="pedagogy" class="module-card bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center font-mono text-xs mb-3">
+                            <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 font-bold">MODULE 03</span>
+                            <span class="text-ste-muted">SCORE: 100% VERIFIED</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">Spaced Repetition &amp; Deeper Extensions</h4>
+                        <p class="text-sm text-ste-muted dark:text-slate-300 mb-4">
+                            Replaces 5-hour cramming with 1-hour daily retrieval across 5 days. Uses sleep as an overnight construction crew for neocortical links.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-200 dark:border-slate-800 pt-3 font-mono text-xs space-y-1 text-slate-600 dark:text-slate-400">
+                        <div>• EXTENSION RULE: Go deeper on current topics, not different.</div>
+                        <div>• ASSESSMENT: Frequent mini-whiteboard checks (Mary Jane).</div>
+                    </div>
+                </article>
+
+                <!-- Module 4 -->
+                <article data-category="neurodiversity" class="module-card bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center font-mono text-xs mb-3">
+                            <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-400 font-bold">MODULE 04</span>
+                            <span class="text-ste-muted">SCORE: 85% VERIFIED</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">Neurodiverse Seesaw &amp; Reward Prediction</h4>
+                        <p class="text-sm text-ste-muted dark:text-slate-300 mb-4">
+                            Examines how dyslexia, ADHD, and autism create compensatory neural strengths. Applies unpredictable rewards to boost dopamine engagement.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-200 dark:border-slate-800 pt-3 font-mono text-xs space-y-1 text-slate-600 dark:text-slate-400">
+                        <div>• NEURO-SEESAW: Declarative system compensates for procedural gaps.</div>
+                        <div>• WORD PROBLEMS: Use consistent marble charts to cut clutter.</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 05: INTERACTIVE ASD-STE100 REWRITER & RETRIEVAL CHECK -->
+        <section class="bg-white dark:bg-slate-900 border border-ste-border dark:border-slate-800 rounded-lg p-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-ste-border dark:border-slate-800 pb-4 mb-6">
+                <div>
+                    <span class="font-mono text-xs font-bold text-ste-blue uppercase">INTERACTIVE RETRIEVAL PRACTICE</span>
+                    <h4 class="text-lg font-bold">Quick Knowledge Verification Check</h4>
+                </div>
+                <span id="quiz-score-pill" class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded font-bold">
+                    RETRIEVAL SCORE: 0 / 3
+                </span>
+            </div>
+
+            <div id="quiz-container" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SPECIFICATION FOOTER -->
+    <footer class="border-t border-ste-border dark:border-slate-800 bg-white dark:bg-slate-900 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-xs text-ste-muted dark:text-slate-400">
+            <div>DOC-END // ASD-STE100 COMPLIANT PORTFOLIO ARCHITECTURE</div>
+            <div>SOURCES: OAKLEY, SEJNOWSKI, DUFFY, SORBY &amp; MAKING MATH CLICK (MODULES 1–4)</div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE LOGIC -->
+    <script>
+        // 1. Theme & STE Drawer Controls
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function toggleSteAudit() {
+            const drawer = document.getElementById('ste-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // 2. Working Memory "Quadrupus" Simulator State
+        let wmVariables = 3;
+        let isAutomated = false;
+
+        function setWmVariables(count) {
+            wmVariables = count;
+            document.querySelectorAll('.wm-var-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+                btn.classList.add('border-slate-300', 'dark:border-slate-600');
+            });
+            const activeBtn = document.getElementById(`btn-var-${count}`);
+            activeBtn.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+            activeBtn.classList.remove('border-slate-300', 'dark:border-slate-600');
+            renderWorkingMemory();
+        }
+
+        function toggleAutomation() {
+            isAutomated = !isAutomated;
+            const btn = document.getElementById('btn-auto-toggle');
+            if (isAutomated) {
+                btn.textContent = 'MODE: EXPERT (BASAL GANGLIA AUTO)';
+                btn.classList.add('border-orange-500', 'text-orange-600', 'dark:text-orange-400');
+            } else {
+                btn.textContent = 'MODE: NOVICE (MANUAL CALCULATION)';
+                btn.classList.remove('border-orange-500', 'text-orange-600', 'dark:text-orange-400');
+            }
+            renderWorkingMemory();
+        }
+
+        function renderWorkingMemory() {
+            const container = document.getElementById('wm-slots-container');
+            const counter = document.getElementById('wm-slot-counter');
+            const badge = document.getElementById('wm-status-badge');
+            const diag = document.getElementById('wm-diagnostic');
+
+            // Automation compresses multiple items into 1 schema chunk
+            const effectiveLoad = isAutomated ? Math.max(1, Math.ceil(wmVariables / 2)) : wmVariables;
+            const isOverloaded = effectiveLoad > 4;
+
+            counter.textContent = `${effectiveLoad} / 4 SLOTS OCCUPIED`;
+            container.innerHTML = '';
+
+            for (let i = 1; i <= 4; i++) {
+                const slot = document.createElement('div');
+                const occupied = i <= effectiveLoad;
+                slot.className = `p-3 rounded border font-mono text-xs text-center transition-all ${
+                    occupied 
+                        ? (isOverloaded 
+                            ? 'bg-red-100 dark:bg-red-950/70 border-red-500 text-red-800 dark:text-red-200 font-bold' 
+                            : 'bg-sky-100 dark:bg-sky-950/70 border-sky-500 text-sky-900 dark:text-sky-200 font-bold')
+                        : 'bg-slate-50 dark:bg-slate-800/40 border-dashed border-slate-300 dark:border-slate-700 text-slate-400'
+                }`;
+                slot.innerHTML = occupied 
+                    ? `ARM 0${i}<br><span class="text-[10px]">${isAutomated ? 'SCHEMA CHUNK' : 'RAW ITEM'}</span>` 
+                    : `ARM 0${i}<br><span class="text-[10px]">AVAILABLE</span>`;
+                container.appendChild(slot);
+            }
+
+            if (isOverloaded) {
+                badge.textContent = 'WARNING: COGNITIVE OVERLOAD';
+                badge.className = 'font-mono text-xs font-bold px-2.5 py-1 rounded bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300';
+                diag.className = 'mt-6 p-3.5 rounded bg-red-50 dark:bg-red-950/40 border-l-4 border-red-600 font-mono text-xs text-red-900 dark:text-red-200';
+                diag.textContent = `ALERT: ${effectiveLoad} items exceed the 4-slot working memory limit. Excess data drops out before neural connections form.`;
+            } else {
+                badge.textContent = 'STATUS: OPTIMAL FLOW';
+                badge.className = 'font-mono text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+                diag.className = 'mt-6 p-3.5 rounded bg-slate-100 dark:bg-slate-800 border-l-4 border-emerald-500 font-mono text-xs text-slate-800 dark:text-slate-200';
+                diag.textContent = isAutomated
+                    ? `DIAGNOSTIC: Basal ganglia automaticity compresses ${wmVariables} variables into ${effectiveLoad} schema chunks. Working memory stays clear.`
+                    : `DIAGNOSTIC: Working memory holds ${effectiveLoad} items within the 4-slot limit. Hippocampus and basal ganglia cooperate efficiently.`;
+            }
+        }
+
+        // 3. 85% Rule Calibrator Logic
+        function updateAccuracyModel(val) {
+            const acc = parseInt(val);
+            const readout = document.getElementById('diff-readout');
+            const gainBadge = document.getElementById('plasticity-rate');
+            const feedback = document.getElementById('accuracy-feedback');
+            const marker = document.getElementById('curve-marker');
+
+            // Map accuracy (40-100) to SVG X (40-380)
+            const svgX = 40 + ((acc - 40) / 60) * 340;
+            // Peak at 85% (y=28), lower at extremes
+            const distFrom85 = Math.abs(acc - 85);
+            const svgY = Math.min(125, 28 + Math.pow(distFrom85, 1.55) * 0.45);
+            const gain = Math.max(12, Math.round(100 - distFrom85 * 1.8));
+
+            marker.setAttribute('cx', svgX);
+            marker.setAttribute('cy', svgY);
+
+            if (acc >= 80 && acc <= 90) {
+                readout.textContent = `${acc}% ACCURACY (OPTIMAL ZONE)`;
+                readout.className = 'text-emerald-600 dark:text-emerald-400';
+                gainBadge.textContent = `GAIN: ${gain}% MAX`;
+                gainBadge.className = 'px-2 py-0.5 rounded bg-emerald-600 text-white font-bold';
+                marker.setAttribute('fill', '#059669');
+                feedback.textContent = `RESULT: Error rate (${100 - acc}%) triggers productive prediction errors without overwhelming working memory.`;
+            } else if (acc < 80) {
+                readout.textContent = `${acc}% ACCURACY (TOO DIFFICULT)`;
+                readout.className = 'text-red-600 dark:text-red-400';
+                gainBadge.textContent = `GAIN: ${gain}% LOW`;
+                gainBadge.className = 'px-2 py-0.5 rounded bg-red-600 text-white font-bold';
+                marker.setAttribute('fill', '#DC2626');
+                feedback.textContent = `CAUTION: High error rate (${100 - acc}%) overwhelms the declarative system and blocks neural manifold formation.`;
+            } else {
+                readout.textContent = `${acc}% ACCURACY (TOO EASY)`;
+                readout.className = 'text-amber-600 dark:text-amber-400';
+                gainBadge.textContent = `GAIN: ${gain}% SUBOPTIMAL`;
+                gainBadge.className = 'px-2 py-0.5 rounded bg-amber-600 text-white font-bold';
+                marker.setAttribute('fill', '#D97706');
+                feedback.textContent = `NOTE: Zero prediction error (${100 - acc}%). Brain enters low-effort autopilot mode; remove scaffolding to increase challenge.`;
+            }
+        }
+
+        // 4. Interleaving vs Blocking Practice Visualizer
+        function setPracticeMode(mode) {
+            const btnBlock = document.getElementById('btn-mode-blocking');
+            const btnInter = document.getElementById('btn-mode-interleaving');
+            const cardBlock = document.getElementById('card-blocking');
+            const cardInter = document.getElementById('card-interleaving');
+            const seqTitle = document.getElementById('sequence-title');
+            const seqVisual = document.getElementById('sequence-visual');
+
+            const items = mode === 'blocking'
+                ? ['P','P','P','P','A','A','A','A','V','V','V','V']
+                : ['P','A','V','A','V','P','V','P','A','P','V','A'];
+
+            if (mode === 'blocking') {
+                btnBlock.className = 'px-4 py-2 font-bold border border-amber-600 rounded-l-lg bg-amber-600 text-white';
+                btnInter.className = 'px-4 py-2 font-bold border border-ste-border dark:border-slate-700 rounded-r-lg bg-slate-100 dark:bg-slate-800 text-ste-ink dark:text-white';
+                cardBlock.className = 'p-4 rounded border-2 border-amber-500 bg-amber-50/40 dark:bg-amber-950/20 transition-opacity';
+                cardInter.className = 'p-4 rounded border border-slate-200 dark:border-slate-700 opacity-60 transition-opacity';
+                seqTitle.textContent = 'ACTIVE SCHEDULE: BLOCKED PROBLEM SEQUENCE';
+            } else {
+                btnInter.className = 'px-4 py-2 font-bold border border-sky-600 rounded-r-lg bg-sky-600 text-white';
+                btnBlock.className = 'px-4 py-2 font-bold border border-ste-border dark:border-slate-700 rounded-l-lg bg-slate-100 dark:bg-slate-800 text-ste-ink dark:text-white';
+                cardInter.className = 'p-4 rounded border-2 border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 transition-opacity';
+                cardBlock.className = 'p-4 rounded border border-slate-200 dark:border-slate-700 opacity-60 transition-opacity';
+                seqTitle.textContent = 'ACTIVE SCHEDULE: INTERLEAVED PROBLEM SEQUENCE';
+            }
+
+            seqVisual.innerHTML = items.map((type, idx) => {
+                let symbol = '○';
+                let style = 'border-sky-500 text-sky-600 bg-sky-50 dark:bg-sky-950/50';
+                if (type === 'A') {
+                    symbol = '●';
+                    style = 'border-orange-500 text-orange-600 bg-orange-50 dark:bg-orange-950/50';
+                } else if (type === 'V') {
+                    symbol = '⊕';
+                    style = 'border-emerald-500 text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50';
+                }
+                return `<div class="p-2 rounded border ${style} font-mono text-center">
+                    <div class="text-base font-bold leading-none">${symbol}</div>
+                    <div class="text-[10px] mt-1">#${idx + 1}</div>
+                </div>`;
+            }).join('');
+        }
+
+        // 5. Module Matrix Filtering
+        function filterModules(category) {
+            document.querySelectorAll('.mod-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-ste-ink', 'text-white', 'dark:bg-sky-500', 'dark:text-slate-950', 'font-bold');
+                btn.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-ste-border', 'dark:border-slate-700');
+            });
+            event.target.classList.add('bg-ste-ink', 'text-white', 'dark:bg-sky-500', 'dark:text-slate-950', 'font-bold');
+            event.target.classList.remove('bg-white', 'dark:bg-slate-900');
+
+            document.querySelectorAll('.module-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 6. Interactive Retrieval Practice Quiz (ASD-STE100 Formatted)
+        const quizData = [
+            {
+                q: "1. How many items can adult working memory hold at one time?",
+                options: ["About 4 items", "About 12 items", "Unlimited items"],
+                answer: 0,
+                explanation: "CORRECT: Working memory holds approximately 4 items. Chunking information into schemas frees space."
+            },
+            {
+                q: "2. What happens when a learner masters a concept and continues using heavy scaffolding?",
+                options: ["Learning speed doubles", "The expertise reversal effect slows progress", "Basal ganglia activity stops"],
+                answer: 1,
+                explanation: "CORRECT: Advanced learners perform better when teachers remove scaffolding ('training wheels')."
+            },
+            {
+                q: "3. Why does interleaving outperform blocked practice?",
+                options: ["It avoids all prediction errors", "It forces the brain to select the correct strategy for each problem", "It requires less study time"],
+                answer: 1,
+                explanation: "CORRECT: Interleaving builds pattern discrimination by preventing mechanical autopilot behavior."
+            }
+        ];
+
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map((item, qIdx) => {
+                const answered = userAnswers[qIdx] !== undefined;
+                const isCorrect = userAnswers[qIdx] === item.answer;
+                return `
+                    <div class="p-4 rounded border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40">
+                        <p class="font-medium text-sm mb-3">${item.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            ${item.options.map((opt, oIdx) => {
+                                let btnClass = "text-left px-3 py-2 rounded border font-mono text-xs transition ";
+                                if (!answered) {
+                                    btnClass += "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-sky-500";
+                                } else if (oIdx === item.answer) {
+                                    btnClass += "bg-emerald-600 text-white border-emerald-600 font-bold";
+                                } else if (oIdx === userAnswers[qIdx]) {
+                                    btnClass += "bg-red-600 text-white border-red-600";
+                                } else {
+                                    btnClass += "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 opacity-50";
+                                }
+                                return `<button onclick="selectQuizOption(${qIdx}, ${oIdx})" class="${btnClass}">${opt}</button>`;
+                            }).join('')}
+                        </div>
+                        ${answered ? `<div class="mt-2.5 font-mono text-xs ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}">${item.explanation}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectQuizOption(qIdx, oIdx) {
+            userAnswers[qIdx] = oIdx;
+            const score = Object.keys(userAnswers).filter(k => userAnswers[k] === quizData[k].answer).length;
+            document.getElementById('quiz-score-pill').textContent = `RETRIEVAL SCORE: ${score} / ${quizData.length}`;
+            renderQuiz();
+        }
+
+        // Initialize all interactive modules on load
+        window.onload = function() {
+            renderWorkingMemory();
+            setPracticeMode('interleaving');
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>

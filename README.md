@@ -1,11 +1,19 @@
-<div align="center">
+# Synapse Lab — Cognitive Architecture & Learning Systems
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Interactive portfolio exploring human memory systems, the 85% accuracy rule, interleaved practice, and modular curriculum design.
 
-  <h1>Built with AI Studio</h2>
+## Hosting on GitHub Pages
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+This repository includes an automated deployment workflow at `.github/workflows/deploy.yml`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. Push these files to your `main` (or `master`) branch on GitHub.
+2. Open your repository on GitHub and go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. GitHub will automatically build and publish your live site (the URL appears in **Settings → Pages** and under the **Actions** tab).
 
-</div>
+### Local Development
+
+```bash
+npm install
+npm run dev
+```
